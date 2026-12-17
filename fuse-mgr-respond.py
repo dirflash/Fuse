@@ -1290,6 +1290,7 @@ def set_fuse_date(day, p_id, collect):
 
 
 def get_fuse_date(date_dbcollection):
+    time_value = "NA"
     try:
         documents = date_dbcollection.find().sort("_id", -1).limit(1)
         for _ in documents:
@@ -1718,7 +1719,12 @@ if action != "rsvp.yes":
             print("Authorized manager.")
             set_date = get_fuse_date(date_collection)
             if msg_txt != "":
-                mgr_card(set_date)
+                if set_date == "NA":
+                    date_msg = "Fuse date not set."
+                    sdc = set_date_card(date_msg)
+                    mgr_control(sdc)
+                else:
+                    mgr_card(set_date)
                 kill_switch = True
                 sys.exit()
         chat_id, chat_email, chat_url = chat_record(person_id)
