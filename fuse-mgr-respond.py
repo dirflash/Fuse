@@ -1290,6 +1290,7 @@ def set_fuse_date(day, p_id, collect):
 
 
 def get_fuse_date(date_dbcollection):
+    time_value = "NA"
     try:
         documents = date_dbcollection.find().sort("_id", -1).limit(1)
         for _ in documents:
