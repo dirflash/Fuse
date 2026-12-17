@@ -1719,7 +1719,12 @@ if action != "rsvp.yes":
             print("Authorized manager.")
             set_date = get_fuse_date(date_collection)
             if msg_txt != "":
-                mgr_card(set_date)
+                if set_date == "NA":
+                    date_msg = "Fuse date not set."
+                    sdc = set_date_card(date_msg)
+                    mgr_control(sdc)
+                else:
+                    mgr_card(set_date)
                 kill_switch = True
                 sys.exit()
         chat_id, chat_email, chat_url = chat_record(person_id)
