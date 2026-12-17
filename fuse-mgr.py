@@ -79,6 +79,18 @@ def not_authd_mgr(email):
         raise SystemExit(nc_cat_exception) from nc_cat_exception
 
 
+def manager_is_authorized(email, managers):
+    cleaned = (
+        str(managers)
+        .replace("[", "")
+        .replace("]", "")
+        .replace("'", "")
+        .replace(", ", ",")
+    )
+    allowed = [item for item in cleaned.split(",") if item]
+    return email in allowed
+
+
 def manager_card(n_date):
     mgr_card = {
         "contentType": "application/vnd.microsoft.card.adaptive",
@@ -375,7 +387,7 @@ if msg_txt == "?":
     help_me(person_email)
     sys.exit()
 
-if person_email in auth_mgrs:
+if manager_is_authorized(person_email, auth_mgrs):
     print("Authorized manager.")
 else:
     print("Not an authorized manager.")

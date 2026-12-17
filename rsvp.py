@@ -269,5 +269,5 @@ for x in rsvp_l_list:
             sys.exit(1)
     except:
         print("Didn't find record in db.")
-        failed_msg_mgr()
+        failed_msg_mgr(person_id)
         sys.exit(1)

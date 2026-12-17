@@ -1199,6 +1199,17 @@ def not_authd_mgr(email):
         raise SystemExit(nc_cat_exception) from nc_cat_exception
 
 
+def safe_attachment_name(raw_name):
+    name = os.path.basename(str(raw_name).replace("\\", "/")).strip()
+    if name in ("", ".", ".."):
+        return "csv.csv"
+    base = os.path.realpath(".")
+    dest = os.path.realpath(os.path.join(base, name))
+    if os.path.commonpath([base, dest]) != base:
+        return "csv.csv"
+    return name
+
+
 def header_check(dframe):
     print("Checking for corrupted header names.")
     idx0 = dframe.columns[0]
@@ -1462,7 +1473,7 @@ def send_rsvps_gh(rsvp_nameid):
     gh_payload = json.dumps(
         {
             "event_type": "FUSE_RSVPs",
-            "client_payload": {"rsvp_nameId": name_id},
+            "client_payload": {"rsvp_nameId": name_id, "person_id": person_id},
         }
     )
 
@@ -1736,7 +1747,7 @@ if action != "rsvp.yes":
                 )
                 RAW_FILE_NAME = get_attach_response.headers.get("content-disposition")
                 file = RAW_FILE_NAME.split('"')[1::2]
-                file_name = file[0]
+                file_name = safe_attachment_name(file[0])
                 print(f"Attachment filename: {file_name}")
             else:
                 print(
